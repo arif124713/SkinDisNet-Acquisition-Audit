@@ -1,0 +1,15 @@
+# PROVISIONAL — confirm authors/order/affiliations before public release.
+# Do not add a DOI that has not been issued.
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated manuscript and the SkinDisNet dataset (Mendeley Data, DOI 10.17632/yj3md44hxg.2)."
+title: "Acquisition-Related Confounding in Clinical Dermatology Images: A Patient-Level Audit of SkinDisNet — Reproducibility Package"
+authors:
+  - family-names: "[AUTHOR SURNAME — TO CONFIRM]"
+    given-names: "[AUTHOR GIVEN NAMES — TO CONFIRM]"
+    affiliation: "[AFFILIATION — TO CONFIRM]"
+version: "0.1.0-staging"
+keywords:
+  - dermatology image classification
+  - acquisition-related confounding
+  - patient-level evaluation
+  - reproducibility

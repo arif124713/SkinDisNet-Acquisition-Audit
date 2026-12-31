@@ -1,0 +1,15 @@
+# Never commit data, images, checkpoints, or credentials
+*.jpg
+*.jpeg
+*.png
+*.pth
+*.pt
+*.zip
+kaggle.json
+.env
+__pycache__/
+.ipynb_checkpoints/
+data/
+predictions/
+*exif*.csv
+*merged*.csv
