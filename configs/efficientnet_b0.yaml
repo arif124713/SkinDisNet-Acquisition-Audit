@@ -1,0 +1,13 @@
+architecture: efficientnet_b0
+weights: torchvision IMAGENET1K_V1
+input_size: [224, 224]
+normalization: imagenet
+augmentation: none
+optimizer: adam
+learning_rate: 0.0003
+batch_size: 32
+schedule: cosine (T_max 30)
+max_epochs: 30
+early_stopping: patience 5 on inner-validation macro-F1, strict improvement > 1e-6
+loss: weighted cross-entropy, normalized balanced class weights from training partition
+note: hyperparameters NOT re-tuned for this architecture (documented limitation)
