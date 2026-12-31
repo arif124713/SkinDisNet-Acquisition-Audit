@@ -1,11 +1,11 @@
-# Reproducibility Guide — Draft
+# Reproducibility Guide
 
 **Study:** Acquisition-Related Confounding in Clinical Dermatology Images: A Patient-Level Audit of SkinDisNet (*Results in Engineering*, RINENG-D-26-28391)
-**Draft date:** 2027-01-01 (Asia/Dhaka)
-**Sources:** manuscript Methods (§2.1–§2.9, §3.7), `audit/FULL_REPORT_2027-01-01.md`, `protocol/REVISION_EXPERIMENT_PROTOCOL.md`, revision scripts (`scripts/train_revision.py`, `make_manifests.py`, `analyze_revision.py`), and the v1.1 package inventory (`SkinDisNet-Acquisition-Audit.zip`).
+**Date:** 2027-01-01 (Asia/Dhaka)
+**Sources:** manuscript Methods (§2.1–§2.9, §3.7) and the revision scripts in this repository (`scripts/train_revision.py`, `make_manifests.py`, `analyze_revision.py`, `recompute_metrics.py`). References below to the project record (e.g. "FULL_REPORT", protocol documents, frozen manifests/predictions) are to author-held artifacts that are **not** in this public repository; they are named for provenance, not as files a reader can open here.
 **Status labels:** **VERIFIED** = stated in manuscript/full report or inspected in artifacts · **NOT VERIFIED** = gap, assumption, or not independently re-executed for this guide. This guide was not executed end-to-end; no step below should be read as a fresh re-run.
 
-> **Reproducibility in one paragraph.** The statistical results are reproducible from the frozen OOF predictions and aggregate files (independently recomputed: 220 rows, 0 mismatches — FULL_REPORT §A). Full retraining reproduction requires the original dataset, the frozen split/manifest files, and a GPU environment equivalent to the recorded Kaggle/Colab T4 sessions; exact bitwise reproduction of trained models is **not** claimed (hosted environment, GPU nondeterminism). The v1.1 package alone does **not** reproduce the revision experiments — it predates them (see repository audit §1.3).
+> **Reproducibility in one paragraph.** The statistical results are reproducible from the frozen OOF predictions and aggregate files (independently recomputed: 220 rows, 0 mismatches — FULL_REPORT §A). Full retraining reproduction requires the original dataset, the frozen split/manifest files, and a GPU environment equivalent to the recorded Kaggle/Colab T4 sessions; exact bitwise reproduction of trained models is **not** claimed (hosted environment, GPU nondeterminism). This repository alone does **not** reproduce the revision experiments end-to-end: the frozen split/manifest files, per-image merged table and OOF prediction files are not redistributed here (see §12–§13).
 
 ---
 
@@ -36,13 +36,12 @@ The executed code expects, in substance:
 out/<experiment>/                    # predictions_<exp>_r<rep>_f<fold>.csv + run logs
 ```
 
-- `train_revision.py` locates `<DATA>`/`<REV>` via env vars `SKD_DATA`/`SKD_REV` or by searching `/kaggle/input/**`; outputs to `/kaggle/working/out/<experiment>/`. **VERIFIED** by code inspection.
-- `make_manifests.py` and `analyze_revision.py` hard-code `~/workspace/research/...` paths. **NOT VERIFIED** outside the original workspace; parameterise before public release.
-- Public-package layout is specified in the repository audit §2. The merged table and frozen split files were excluded from v1.1 (privacy/licence); a public reproducer must therefore **regenerate** the merged table (§4) and splits (§6) from the downloaded dataset, then verify against the published aggregates/manifests. Whether split/manifest files will be published directly is an open author decision (repository audit §4) — that decision determines whether this section is "download" or "regenerate and compare".
+- `train_revision.py` takes `--data`/`--rev`/`--out` options (env fallbacks `SKD_DATA`/`SKD_REV`/`SKD_OUT`; `/kaggle/input` search and `/kaggle/working/out` remain fallbacks on Kaggle, otherwise output defaults to `./out`). `make_manifests.py`, `analyze_revision.py` and `recompute_metrics.py` take `--workspace` (env fallback `SKINDISNET_WORKSPACE`) plus `--splits`/`--out`/`--results`/`--merged` overrides where applicable. Run any script with `--help`. **VERIFIED** by inspection and `--help` execution (2027-01-01); a clean-environment end-to-end run was **not** performed (needs dataset + frozen manifests + GPU).
+- The merged table and frozen split/manifest files are not in this repository (privacy/linkage caution); a public reproducer must therefore **regenerate** the merged table (§4) and splits (§6) from the downloaded dataset, then verify against the published aggregates. Exact retraining from this repository alone is therefore not possible — documented limitation (§12).
 
 ## 3. Environment
 
-Two distinct environments — do not conflate them (package `environment/`):
+Two distinct environments — do not conflate them:
 
 | | Local analysis | Model training (hosted) |
 |---|---|---|
@@ -50,8 +49,8 @@ Two distinct environments — do not conflate them (package `environment/`):
 | Key packages | pandas 2.2.3, NumPy 2.2.6, scikit-learn 1.9.0, SciPy 1.17.1, Pillow 13.0.0, piexif 1.1.3 | PyTorch 2.11.0+cu130, torchvision 0.26.0+cu130, scikit-learn 1.6.1, NumPy 2.1.3, pandas 2.3.3, Pillow 13.0.0 |
 | Hardware | CPU (audit/recomputation) | NVIDIA Tesla T4, CUDA 13.0 (Kaggle; device + matchedB-seed2 also Colab T4 — FULL_REPORT §I) |
 
-- Install analysis env: `pip install -r environment/requirements.txt` under Python 3.11.18. **VERIFIED** as packaged; fresh-install success **NOT VERIFIED** here.
-- Training env: the hosted Kaggle image cannot be recreated exactly from the package (v1.1 README, retained). Pin the versions above in a fresh environment; expect small numeric differences from GPU/library nondeterminism. Deterministic settings and recorded seeds were used (§2.5), but bitwise-identical retraining is **not** guaranteed and was not claimed.
+- Install analysis env: `pip install -r requirements.txt` (repository root) under Python 3.11.18. **VERIFIED** as packaged; fresh-install (clean-environment) success **NOT VERIFIED** — not re-executed for this release.
+- Training env: the hosted Kaggle image cannot be recreated exactly from this repository. Pin the versions above in a fresh environment; expect small numeric differences from GPU/library nondeterminism. Deterministic settings and recorded seeds were used (§2.5), but bitwise-identical retraining is **not** guaranteed and was not claimed.
 - Compute actually consumed (FULL_REPORT §I): matched ~59 min, EfficientNet ~79 min, device ~40 min, matchedB-seed2 ~48 min, tuning 63.3 min (75 inner runs, 3,795.5 s), all T4-class. Budget accordingly; the original 50 E2 runs are additional.
 
 ## 4. Metadata extraction (EXIF)
@@ -60,21 +59,21 @@ Two distinct environments — do not conflate them (package `environment/`):
 2. Devices by model string: Samsung Galaxy A50 (SM-A505F) 1,569 images; realme C25s 93; iPhone 14 Pro Max 48. Timestamps: 26 distinct dates, 2023-04-30 to 2024-06-22, perfectly nested within device (no date shared across devices).
 3. **GPS:** tag fields detected in 48 iPhone records. Coordinate values must **not** be extracted, retained, or analysed (§2.3/§2.9). Any reproduction script that dumps full EXIF must explicitly drop GPS fields before writing output.
 4. Irregularities (frozen rules, §2.2): patient P_101 has 3 Samsung + 1 iPhone images; six patients have conflicting ages; sex/diagnosis constant within patient. Assert these after extraction; a different count means a different dataset version or extraction bug.
-5. Code: `scripts/metadata_extraction/audit_analysis.py` (v1.1 package). Input/output contracts in package `scripts/README.md`. **NOT VERIFIED** by re-execution in this guide.
+5. Code: the original EXIF/metadata-extraction script is **not included** in this repository (referenced-script gap, §13). A reproducer must implement §4.1–4.4 from the description above, explicitly dropping GPS fields. **NOT VERIFIED** by re-execution in this guide.
 
 ## 5. Patient grouping
 
 - Patient is the grouping/resampling unit throughout. Frames: 416 patients (classification, device–sex), 415 (primary device–diagnosis, P_101 excluded), 410 (primary device–age, six conflicting-age patients excluded) (§2.3).
-- Mutually exclusive patient-device assignment: majority of patient's images (first-recorded gives identical assignment here); P_101 → Samsung. Counts: Samsung 364, realme 34, iPhone 18. Descriptive counts only — classification/device-stratified analyses keep per-image device labels, so P_101 contributes to both device groups there (Table 6 note). Mixing the two conventions is the easiest reproduction error; the package `data/README.md` documents both (`n_patients_mutually_exclusive` sums to 416; `n_patients_any_image` sums to 417).
+- Mutually exclusive patient-device assignment: majority of patient's images (first-recorded gives identical assignment here); P_101 → Samsung. Counts: Samsung 364, realme 34, iPhone 18. Descriptive counts only — classification/device-stratified analyses keep per-image device labels, so P_101 contributes to both device groups there (Table 6 note). Mixing the two conventions is the easiest reproduction error; the two conventions give `n_patients_mutually_exclusive` summing to 416 vs `n_patients_any_image` summing to 417.
 - Patient-level prediction aggregation: argmax of mean per-image probability vector, ties by fixed class order (§2.6).
 
 ## 6. Split generation
 
 - Design: 5 repeats × 5 folds per arm, matched split seeds across arms (§2.6). Arm A (E2A): stratified group K-fold on patient ID — no patient in more than one partition incl. validation (validation = first fold of an inner grouped split of training patients). Arm B (E2B): stratified K-fold on images ignoring patient; image-level inner validation; train↔test patient overlap 182–201 per fold by design.
 - Each image in exactly one partition per (repeat, fold) cell; test evaluated once, after checkpoint selection, never for tuning.
-- Code: `generate_splits.py` (v1.1) for original splits; `make_manifests.py` (revision) for matched selections + device splits. Seeds **VERIFIED** by code inspection: matched selection seed bases 20270100 (matchedC) / 20270200 (matchedD) / 20270300 (matchedD_seed2), +repeat×10+fold; device splits `StratifiedGroupKFold` random_state 20270400+repeat; device inner validation 15% of training patients stratified by device.
-- **Naming trap — NOT VERIFIED mapping:** `make_manifests.py` conditions `matchedC/matchedD/matchedD_seed2` vs. manuscript/training conditions `matchedA/matchedB/matchedB_seed2`, and `train_revision.py` reads frozen `splits_E2_arm{A,B}_matched.csv` for matchedA/B but `matchedB_seed2_manifest.csv` (seed base 20270900 in the manifest file, per FULL_REPORT/protocol — note the manifest's recorded seeds are 20270911…, while `make_manifests.py` would generate 20270311…; the shipped manifest, not the script default, is authoritative). A reproducer must reconcile condition naming and use the shipped manifests/split files where available rather than regenerating blindly. This discrepancy should be documented in the release README before publication.
-- Original split seeds / seed table: frozen `seed_table.csv` in the input bundle; values **NOT VERIFIED** here (file not in the public package). Without the seed table, exact split regeneration depends on `generate_splits.py` defaults — verify regenerated splits against published per-fold counts (Table 7: E2A train 1080.0 images/265.8 patients, val 288, test 342/83.2 patients; E2B train 1094.0/377.0, val 274, test 342/218.4, overlap 191.3) before training.
+- Code: the original split-generation script is **not included** in this repository (§13); `make_manifests.py` (revision) covers the untrained matched-selection design + device splits. Seeds **VERIFIED** by code inspection: matched selection seed bases 20270100 (matchedC) / 20270200 (matchedD) / 20270300 (matchedD_seed2), +repeat×10+fold; device splits `StratifiedGroupKFold` random_state 20270400+repeat; device inner validation 15% of training patients, seed 20270500+repeat×10+fold.
+- **Naming — canonical names are matchedA / matchedB / matchedB_seed2** (manuscript, `train_revision.py`, results). `make_manifests.py` conditions `matchedC/matchedD/matchedD_seed2` are a **distinct, untrained design** (subsample of arm B only) and must not be renamed to matchedA/B. `train_revision.py` reads the frozen `splits_E2_arm{A,B}_matched.csv` for matchedA/B and the preserved `matchedB_seed2_manifest.csv` for matchedB_seed2 (in-file seeds 20270911–20270955, i.e. base 20270900+repeat×10+fold; training seeds reuse the E2B rows of the frozen seed table). The generator script for the matchedB_seed2 manifest was not preserved — the manifest itself is the authoritative record of that draw, and it is not redistributed in this repository. `make_manifests.py` would generate different seeds (20270311…) for its untrained matchedD_seed2; do not substitute it.
+- Original split seeds / seed table: frozen `seed_table.csv` in the author-held input bundle; values are **not in this repository**. Without it, exact split/training-seed regeneration is not possible from this repository alone — verify any regenerated splits against published per-fold counts (Table 7: E2A train 1080.0 images/265.8 patients, val 288, test 342/83.2 patients; E2B train 1094.0/377.0, val 274, test 342/218.4, overlap 191.3) before training.
 
 ## 7. Training (fixed pipeline)
 
@@ -114,7 +113,7 @@ Identical splits/preprocessing/config, `efficientnet_b0` IMAGENET1K_V1, no re-tu
 ResNet-18, 3-class device label from pixels only, patient-independent stratified group CV 5×5; inner validation 15% of training patients stratified by device; P_101 assigned Samsung (majority); exclusive counts 364/34/18. Targets: macro-F1 **0.665592** (per-repeat 0.639–0.690), balanced accuracy 0.694435, accuracy 0.924912; majority baseline macro-F1 0.319000 / accuracy 0.917544 / balanced accuracy 0.333333; recalls Samsung 0.959, realme 0.525, iPhone 0.600. Overlap 0/25 cells (FULL_REPORT §A). Interpretation boundary: signal present in pixels; does **not** show the diagnosis model uses device cues; date→device nesting is a metadata property, not a pixel model.
 
 ### 10.4 Hyperparameter-tuning audit
-Original selection: 5-candidate grid, inner patient-grouped CV on E2A repeat-1 fold-1 training patients, mean inner macro-F1, pre-specified tie-break (SM Table S1); selected candidate 1 (Adam 3×10⁻⁴, bs 32), inner mean 0.387454. Stability audit: identical procedure on outer cells (1,2), (2,1), (3,1); inner `StratifiedGroupKFold` seeds 20270700+rep×10+fold; training seeds 20270800+rep×100+fold×10+k; 75 inner runs, T4, 3,795.5 s. Grid: (0) Adam 0.001/32, (1) Adam 0.0003/32, (2) Adam 0.001/64, (3) SGD 0.01/32, (4) SGD 0.003/32. Result: candidate 1 re-selected on all three cells (inner means 0.3868/0.3799/0.3865; runner-up candidate 3). Inner scores are selection scores, never performance results; audit is not nested CV. Raw: `results/tuning/hyperparameter_stability_results.csv`. **Gap:** original Phase 7 inner-split manifest was lost (ephemeral session; labelled local replica only, not in package) — the original selection fold cannot be regenerated bit-for-bit from public artifacts. **NOT VERIFIED** beyond the recorded scores.
+Original selection: 5-candidate grid, inner patient-grouped CV on E2A repeat-1 fold-1 training patients, mean inner macro-F1, pre-specified tie-break (SM Table S1); selected candidate 1 (Adam 3×10⁻⁴, bs 32), inner mean 0.387454. Stability audit: identical procedure on outer cells (1,2), (2,1), (3,1); inner `StratifiedGroupKFold` seeds 20270700+rep×10+fold; training seeds 20270800+rep×100+fold×10+k; 75 inner runs, T4, 3,795.5 s. Grid: (0) Adam 0.001/32, (1) Adam 0.0003/32, (2) Adam 0.001/64, (3) SGD 0.01/32, (4) SGD 0.003/32. Result: candidate 1 re-selected on all three cells (inner means 0.3868/0.3799/0.3865; runner-up candidate 3). Inner scores are selection scores, never performance results; audit is not nested CV. Aggregate raw table in this repository: `results/aggregate/hyperparameter_stability_results.csv`. **Gap:** original Phase 7 inner-split manifest was lost (ephemeral session; labelled local replica only, not in package) — the original selection fold cannot be regenerated bit-for-bit from public artifacts. **NOT VERIFIED** beyond the recorded scores.
 
 ### 10.5 Descriptive re-evaluations (no retraining)
 Samsung-stratum contrast 0.391272 [0.333482, 0.433341] (evaluation restriction on existing OOF predictions; training still used all devices). Seen/unseen 25 cells: medians 0.820771 (training-overlapping) vs 0.316239 (unseen), descriptive/unmatched; "unseen" patients may appear in inner validation (8–16/cell). P_101-excluded θ₃ 0.385049 [0.331359, 0.424122], Δ −0.000209 vs primary.
@@ -126,7 +125,7 @@ Samsung-stratum contrast 0.391272 [0.333482, 0.433341] (evaluation restriction o
 3. Splits: per-cell partition counts vs Table 7; Arm A patient overlap = 0 in every cell (train/val/test); Arm B overlap 182–201; matched/device overlap assertions (device 0/25). Full-report benchmark: 0 exact duplicates, 0 leakage in E2A/matchedA/device 25/25 cells, complete OOF coverage in 8 conditions.
 4. Predictions: 25 files per condition, pooled coverage 1,710 unique images per repeat, probabilities sum to 1 (tolerance), IDs join to labels without loss.
 5. Metrics: recompute from raw OOF with `audit/recompute_metrics.py` pattern; benchmark 220-row recomputation, 0 mismatches, max |diff| vs rounded claims 0.00048.
-6. Package: `MANIFEST.sha256` verification; `portable_verify.py` 14 checks (predictions vs frozen partitions/IDs/labels; checkpoint hashes where checkpoints exist).
+6. Author-held package checks (project record, not in this repository): manifest checksum verification and prediction-vs-partition integrity checks were run before release; the checker script itself is not included here (§13).
 7. Seeds logged for every resampling/training step; any seed not in §6/§9/§10 must be recorded as a deviation.
 
 ## 12. What is fully / partially / not reproducible
@@ -137,11 +136,20 @@ Samsung-stratum contrast 0.391272 [0.333482, 0.433341] (evaluation restriction o
 | **Partially reproducible** (GPU + dataset + manifests; numeric tolerance required) | E2A/E2B retraining and θ₃ point estimates; matched-count, EfficientNet-B0, device-prediction, tuning-stability runs. Expect close-but-not-identical values: hosted-environment differences, GPU nondeterminism, library version drift. Success criterion should be pre-declared (e.g. contrast direction/magnitude within a stated tolerance), not exact equality. |
 | **Not reproducible from available artifacts** | Bitwise-identical checkpoints (not redistributed; hash registry only); original Phase 7 tuning inner-split manifest (lost; replica only); figure generation scripts (not preserved — figures + underlying data available); exact Kaggle session environment image; official-split overlap (split assignments never released — NOT TESTABLE, not a reproduction failure); near-duplicate exclusion definitively (FULL_REPORT §G.4); external validation (not performed; no suitable dataset identified in feasibility audit). |
 
-## 13. Known gaps to close before public release
+## 13. Known gaps and their status (2027-01-01)
 
-1. Reconcile matched-condition naming (`matchedC/D` vs `matchedA/B`) and matchedB-seed2 seed base (script 20270300 vs shipped manifest 20270900) in README/code. **NOT VERIFIED** which is authoritative beyond "shipped manifest wins".
-2. Publish or regenerate-and-verify: seed table, original split files, merged-table generation script with GPS-drop guarantee.
-3. Parameterise hard-coded paths in `make_manifests.py`/`analyze_revision.py`; test in a clean directory. **NOT VERIFIED.**
-4. Update v1.1 package text that says matched/device/tuning were not executed; add revision code/results; regenerate manifest checksums.
-5. Confirm supplementary SM §5 checksums and SM §§2–6 details against the final RiE supplement (this guide relies on manuscript cross-references to SM; supplement DOCX contents **NOT VERIFIED** here).
-6. Kaggle tuning outputs archived 2027-01-01: `revision_tuning_outputs.zip` downloaded, verified 15/15 against `results/aggregate/hyperparameter_stability_results.csv` (SHA-256 7845ab8b…), saved as private Kaggle dataset `skindisnet-tuning-outputs`.
+| Issue | Status |
+|---|---|
+| matchedC/D vs matchedA/B naming | **FIXED AND TESTED** for `train_revision.py` docstring/CLI (canonical matchedA/matchedB/matchedB_seed2); `make_manifests.py` matchedC/D deliberately **not** renamed — distinct untrained design, now warned in its docstring and §6 above |
+| Seeds: script defaults vs frozen manifest | **DOCUMENTED LIMITATION** — matchedB_seed2 in-file seeds 20270911–20270955 (base 20270900) are authoritative; generator script not preserved (**NOT RECOVERABLE** as code; draw recoverable only from the author-held manifest, not redistributed here). Device/tuning/bootstrap seeds are fixed in code and listed in §6/§9/§10 |
+| Hard-coded local paths | **FIXED AND TESTED** — all four scripts accept `--help` and path options/env vars (see §2); Kaggle paths remain fallbacks only |
+| Missing original tuning split manifest (Phase 7) | **NOT RECOVERABLE** — lost with the ephemeral session; only a labelled local replica exists in the project record, not published. Original selection fold cannot be regenerated bit-for-bit (§10.4) |
+| Missing figure scripts | **DOCUMENTED LIMITATION / NOT RECOVERABLE** — figure-generation scripts were not preserved; figures and their underlying aggregate data (`results/aggregate/`) are available, figures are not regenerable from this repository |
+| Missing referenced scripts (EXIF extraction, original split generation, package checker) | **DOCUMENTED LIMITATION** — not included in this repository; §4/§6 describe the required behaviour. Every script referenced as present in this repository (`scripts/*.py`, `requirements.txt`, `configs/*.yaml`) exists |
+| Clean-environment end-to-end run | **NOT VERIFIED** — scripts compile and `--help` runs; a full clean-env run needs the dataset, frozen manifests/splits and a GPU and was not performed for this release. End-to-end reproducibility is not claimed |
+| Tuning archive provenance | **DOCUMENTED** — `revision_tuning_outputs.zip` (author-held; private Kaggle dataset `skindisnet-tuning-outputs`), SHA-256 `7845ab8b148e70e4373d23b0aac8d7351d538abaa03433abe6bf83fea0f791a4`, verified 15/15 against `results/aggregate/hyperparameter_stability_results.csv` on 2027-01-01. The zip itself is not in this repository |
+| Frozen split/manifest/seed-table files not redistributed | **DOCUMENTED LIMITATION** — exact retraining from this repository alone is not possible (§12); publishing identifier-bearing manifests remains an author decision |
+
+Licence note: code in this repository is MIT (`../LICENSE`); the SkinDisNet
+dataset remains CC BY-NC 4.0 (Mendeley DOI 10.17632/yj3md44hxg.2) — see
+`data_access.md`.

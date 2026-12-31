@@ -7,4 +7,7 @@ conditional on fixed predictions); revision sensitivities: matched
 training-image count, EfficientNet-B0 replication, patient-independent
 device prediction from pixels, hyperparameter-tuning stability audit
 (5 candidates × 3 additional outer cells). θ3 is a protocol contrast,
-not a causal patient-overlap effect. Full detail: manuscript Methods §2.
+not a causal patient-overlap effect. Canonical condition names: matchedA / matchedB / matchedB_seed2
+(matchedC/matchedD in `scripts/make_manifests.py` denote a distinct,
+untrained design — see `reproducibility.md` §6). Full detail: manuscript
+Methods §2.
