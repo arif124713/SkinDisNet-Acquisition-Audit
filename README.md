@@ -4,7 +4,9 @@ Code and aggregate results for the manuscript *"Acquisition-Related
 Confounding in Clinical Dermatology Images: A Patient-Level Audit of
 SkinDisNet"* (Results in Engineering, RINENG-D-26-28391; unpublished).
 
-**Status: STAGING — not yet public.** Licence and author metadata require
+**Status: public repository.** Author metadata, final licence and release
+documentation are still pending author confirmation; contents may be
+updated before the manuscript is published. Licence and author metadata require
 author confirmation before release (see `LICENSE_DRAFT.md`, `CITATION.cff`).
 
 ## Data
