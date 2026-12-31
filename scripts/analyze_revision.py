@@ -4,20 +4,28 @@
 Reads results/<kernel>/out/<condition>/predictions_*.csv (downloaded kernel
 outputs). Computes pooled OOF repeat-averaged macro-F1 per condition and paired
 patient-cluster bootstrap CIs (Phase 10 construction, 2,000 reps) for contrasts.
+Bootstrap seeds: matched 20271001, EfficientNet 20271002 (fixed in code).
+Usage: python analyze_revision.py [--workspace DIR] [--results DIR] [--merged CSV]
 """
-import json, os
+import argparse, json, os
 from pathlib import Path
+_ap = argparse.ArgumentParser(description='Analyze revision experiment predictions (pooled OOF macro-F1, paired patient-cluster bootstrap).')
+_ap.add_argument('--workspace', default=os.environ.get('SKINDISNET_WORKSPACE', '.'),
+                 help='research workspace root (default: $SKINDISNET_WORKSPACE or .)')
+_ap.add_argument('--results', default=None, help='results dir (default: <workspace>/revision_rineng/results)')
+_ap.add_argument('--merged', default=None, help='validated_merged_dataset.csv path (default: <workspace>/phase3_dataset_audit/validated_merged_dataset.csv)')
+_args = _ap.parse_args()
 import numpy as np
 import pandas as pd
 from sklearn.metrics import (accuracy_score, balanced_accuracy_score,
                              confusion_matrix, precision_recall_fscore_support)
 
-BASE = Path(os.environ.get('SKINDISNET_WORKSPACE', '.'))
-RES = BASE / 'revision_rineng' / 'results'
+BASE = Path(_args.workspace)
+RES = Path(_args.results) if _args.results else BASE / 'revision_rineng' / 'results'
 CLASSES = ['Atopic Dermatitis', 'Contact Dermatitis', 'Eczema', 'Scabies',
            'Seborrheic Dermatitis', 'Tinea Corporis']
 DEVICES = ['SM-A505F', 'realme C25s', 'iPhone 14 Pro Max']
-merged = pd.read_csv(BASE / 'phase3_dataset_audit' / 'validated_merged_dataset.csv')
+merged = pd.read_csv(_args.merged or BASE / 'phase3_dataset_audit' / 'validated_merged_dataset.csv')
 diag_of = dict(zip(merged.Image_id, merged.Diagnosis))
 patients = sorted(merged.Patient_id.unique())
 p2i = {p: i for i, p in enumerate(patients)}

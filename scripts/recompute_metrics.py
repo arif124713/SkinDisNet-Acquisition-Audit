@@ -35,15 +35,21 @@ Outputs (this directory):
   seen_unseen_25cell_audit.csv, samsung_only_audit.csv
   classwise_confusion_recomputed.csv (supplementary detail)
 
-Run: python recompute_metrics.py  (set SKINDISNET_WORKSPACE to the research workspace root)
+Run: python recompute_metrics.py [--workspace DIR]  (or set SKINDISNET_WORKSPACE
+to the research workspace root; expects the project-record layout described
+in docs/reproducibility.md — frozen predictions/manifests are not in this repo)
 """
-import json, os
+import argparse, json, os
 from pathlib import Path
+_ap = argparse.ArgumentParser(description='Independent metrics recomputation for SkinDisNet RiE revision.')
+_ap.add_argument('--workspace', default=os.environ.get("SKINDISNET_WORKSPACE", "."),
+                 help='research workspace root (default: $SKINDISNET_WORKSPACE or .)')
+_args = _ap.parse_args()
 
 import numpy as np
 import pandas as pd
 
-BASE = Path(os.environ.get("SKINDISNET_WORKSPACE", "."))
+BASE = Path(_args.workspace)
 RINENG = BASE / "revision_rineng"
 AUDIT = RINENG / "audit"
 AUDIT.mkdir(parents=True, exist_ok=True)

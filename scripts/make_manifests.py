@@ -3,16 +3,37 @@
 
 Deterministic; seeds recorded in the manifest files. Matching uses training
 partitions only; evaluation folds are never touched.
+
+WARNING — naming/seeds: the matchedC / matchedD / matchedD_seed2 conditions
+generated here (seed bases 20270100 / 20270200 / 20270300, +repeat*10+fold)
+are a distinct, UNTRAINED design (subsample of arm B only). They are NOT the
+trained canonical conditions matchedA / matchedB / matchedB_seed2, which use
+the frozen matched split files and the preserved matchedB_seed2 manifest
+(seeds 20270911-20270955, i.e. base 20270900+repeat*10+fold; its generator
+script was not preserved). Do not rename these outputs to matchedA/B.
+See docs/reproducibility.md section 6. The device_prediction_splits.csv
+output of this script IS the trained device-split manifest design
+(seeds 20270400+repeat; inner validation 20270500+repeat*10+fold).
+
+Usage: python make_manifests.py [--workspace DIR] [--splits DIR] [--out DIR]
+Defaults: $SKINDISNET_WORKSPACE or '.'; splits=<workspace>/phase6_1_training_readiness/splits;
+out=<workspace>/revision_rineng/manifests.
 """
-import os
+import argparse, os
+from pathlib import Path
+_ap = argparse.ArgumentParser(description='Generate revision manifests (see module docstring warning).')
+_ap.add_argument('--workspace', default=os.environ.get('SKINDISNET_WORKSPACE', '.'),
+                 help='research workspace root (default: $SKINDISNET_WORKSPACE or .)')
+_ap.add_argument('--splits', default=None, help='splits dir (default: <workspace>/phase6_1_training_readiness/splits)')
+_ap.add_argument('--out', default=None, help='output dir (default: <workspace>/revision_rineng/manifests)')
+_args = _ap.parse_args()
 import numpy as np
 import pandas as pd
-from pathlib import Path
 from sklearn.model_selection import StratifiedGroupKFold
-
-BASE = Path(os.environ.get('SKINDISNET_WORKSPACE', '.'))
-SPLITS = BASE / 'phase6_1_training_readiness' / 'splits'
-OUT = BASE / 'revision_rineng' / 'manifests'
+BASE = Path(_args.workspace)
+SPLITS = Path(_args.splits) if _args.splits else BASE / 'phase6_1_training_readiness' / 'splits'
+OUT = Path(_args.out) if _args.out else BASE / 'revision_rineng' / 'manifests'
+OUT.mkdir(parents=True, exist_ok=True)
 CLASSES = ['Atopic Dermatitis', 'Contact Dermatitis', 'Eczema', 'Scabies',
            'Seborrheic Dermatitis', 'Tinea Corporis']
 

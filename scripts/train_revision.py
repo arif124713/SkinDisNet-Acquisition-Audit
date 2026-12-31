@@ -5,13 +5,33 @@ Mirrors the frozen pipeline exactly: Resize 224, ImageNet normalization, no
 augmentation, Adam lr 0.0003 bs 32 (selected config), cosine LR, max 30 epochs,
 early stopping patience 5 on inner-val macro-F1, normalized balanced class
 weights from the training partition. Conditions differ only as specified.
-Usage: python train_revision.py <experiment> [repeats]
-  experiment in {matchedC, matchedD, matchedD_seed2, effnet_E2A, effnet_E2B,
+Usage: python train_revision.py <experiment> [--repeats 1,2,3,4,5]
+       [--data DIR] [--rev DIR] [--out DIR]
+  experiment in {matchedA, matchedB, matchedB_seed2, effnet_E2A, effnet_E2B,
                  device, tuning}
-Outputs to /kaggle/working/out/<experiment>/ (predictions, metrics, logs).
+Canonical names are matchedA/matchedB/matchedB_seed2 (matchedC/matchedD in
+make_manifests.py are a distinct, untrained design; see docs/reproducibility.md).
+Inputs: --data / $SKD_DATA (dir containing validated_merged_dataset.csv,
+Preprocessed/, splits/), --rev / $SKD_REV (dir containing
+device_prediction_splits.csv, matchedB_seed2_manifest.csv); if unset, a
+/kaggle/input search is used as a fallback. Outputs: --out / $SKD_OUT,
+default /kaggle/working/out if present, else ./out; predictions, metrics
+and logs go to <out>/<experiment>/.
 """
-import json, os, sys, time
+import argparse, json, os, sys, time
 from pathlib import Path
+_ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+_ap.add_argument('experiment', choices=['matchedA', 'matchedB', 'matchedB_seed2',
+                 'effnet_E2A', 'effnet_E2B', 'device', 'tuning'])
+_ap.add_argument('--repeats', default='1,2,3,4,5',
+                 help='comma-separated repeat numbers (default 1,2,3,4,5)')
+_ap.add_argument('--data', default=os.environ.get('SKD_DATA'),
+                 help='data dir (default: $SKD_DATA, else /kaggle/input search)')
+_ap.add_argument('--rev', default=os.environ.get('SKD_REV'),
+                 help='revision manifests dir (default: $SKD_REV, else /kaggle/input search)')
+_ap.add_argument('--out', default=os.environ.get('SKD_OUT'),
+                 help='output root (default: $SKD_OUT, else /kaggle/working/out if present, else ./out)')
+_args = _ap.parse_args()
 import numpy as np
 import pandas as pd
 import torch
@@ -22,18 +42,21 @@ from torchvision import transforms
 from torchvision.models import (resnet18, ResNet18_Weights,
                                 efficientnet_b0, EfficientNet_B0_Weights)
 
-EXP = sys.argv[1]
-REPEATS = [int(x) for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else [1, 2, 3, 4, 5]
+EXP = _args.experiment
+REPEATS = [int(x) for x in _args.repeats.split(',')]
 import glob as _glob
-def _find(marker, env):
-    if os.environ.get(env):
-        return Path(os.environ[env])
+def _find(marker, given):
+    if given:
+        return Path(given)
     hits = _glob.glob(f'/kaggle/input/**/{marker}', recursive=True)
-    assert hits, f'{marker} not found under /kaggle/input'
+    assert hits, (f'{marker} not found under /kaggle/input; '
+                  'pass --data/--rev or set SKD_DATA/SKD_REV')
     return Path(hits[0]).parent
-DATA = _find('validated_merged_dataset.csv', 'SKD_DATA')
-REV = _find('device_prediction_splits.csv', 'SKD_REV')
-OUT = Path('/kaggle/working/out') / EXP
+DATA = _find('validated_merged_dataset.csv', _args.data)
+REV = _find('device_prediction_splits.csv', _args.rev)
+OUT = (Path(_args.out) if _args.out else
+       Path('/kaggle/working/out') if Path('/kaggle/working').is_dir()
+       else Path('out')) / EXP
 OUT.mkdir(parents=True, exist_ok=True)
 CLASSES = ['Atopic Dermatitis', 'Contact Dermatitis', 'Eczema', 'Scabies',
            'Seborrheic Dermatitis', 'Tinea Corporis']
