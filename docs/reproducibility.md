@@ -144,4 +144,4 @@ Samsung-stratum contrast 0.391272 [0.333482, 0.433341] (evaluation restriction o
 3. Parameterise hard-coded paths in `make_manifests.py`/`analyze_revision.py`; test in a clean directory. **NOT VERIFIED.**
 4. Update v1.1 package text that says matched/device/tuning were not executed; add revision code/results; regenerate manifest checksums.
 5. Confirm supplementary SM §5 checksums and SM §§2–6 details against the final RiE supplement (this guide relies on manuscript cross-references to SM; supplement DOCX contents **NOT VERIFIED** here).
-6. Kaggle tuning-output dataset finalisation was pending at FULL_REPORT date (results captured from logs; archival step only) — confirm outputs archived before citing them as preserved.
+6. Kaggle tuning outputs archived 2027-01-01: `revision_tuning_outputs.zip` downloaded, verified 15/15 against `results/aggregate/hyperparameter_stability_results.csv` (SHA-256 7845ab8b…), saved as private Kaggle dataset `skindisnet-tuning-outputs`.
