@@ -1,0 +1,37 @@
+condition,true_class,predicted_class,mean_row_normalized,pooled_count_5_repeats
+matchedB_seed2,Atopic Dermatitis,Atopic Dermatitis,0.54,189
+matchedB_seed2,Atopic Dermatitis,Contact Dermatitis,0.11142857142857143,39
+matchedB_seed2,Atopic Dermatitis,Eczema,0.0742857142857143,26
+matchedB_seed2,Atopic Dermatitis,Scabies,0.1,35
+matchedB_seed2,Atopic Dermatitis,Seborrheic Dermatitis,0.06857142857142857,24
+matchedB_seed2,Atopic Dermatitis,Tinea Corporis,0.10571428571428572,37
+matchedB_seed2,Contact Dermatitis,Atopic Dermatitis,0.011320754716981133,27
+matchedB_seed2,Contact Dermatitis,Contact Dermatitis,0.7719077568134172,1841
+matchedB_seed2,Contact Dermatitis,Eczema,0.09769392033542976,233
+matchedB_seed2,Contact Dermatitis,Scabies,0.061215932914046124,146
+matchedB_seed2,Contact Dermatitis,Seborrheic Dermatitis,0.009643605870020965,23
+matchedB_seed2,Contact Dermatitis,Tinea Corporis,0.04821802935010482,115
+matchedB_seed2,Eczema,Atopic Dermatitis,0.013733905579399141,32
+matchedB_seed2,Eczema,Contact Dermatitis,0.10643776824034334,248
+matchedB_seed2,Eczema,Eczema,0.7939914163090129,1850
+matchedB_seed2,Eczema,Scabies,0.03648068669527897,85
+matchedB_seed2,Eczema,Seborrheic Dermatitis,0.00944206008583691,22
+matchedB_seed2,Eczema,Tinea Corporis,0.039914163090128754,93
+matchedB_seed2,Scabies,Atopic Dermatitis,0.0058309037900874635,10
+matchedB_seed2,Scabies,Contact Dermatitis,0.04839650145772595,83
+matchedB_seed2,Scabies,Eczema,0.03790087463556851,65
+matchedB_seed2,Scabies,Scabies,0.8641399416909621,1482
+matchedB_seed2,Scabies,Seborrheic Dermatitis,0.0058309037900874635,10
+matchedB_seed2,Scabies,Tinea Corporis,0.03790087463556851,65
+matchedB_seed2,Seborrheic Dermatitis,Atopic Dermatitis,0.020253164556962026,8
+matchedB_seed2,Seborrheic Dermatitis,Contact Dermatitis,0.05316455696202532,21
+matchedB_seed2,Seborrheic Dermatitis,Eczema,0.05063291139240507,20
+matchedB_seed2,Seborrheic Dermatitis,Scabies,0.010126582278481013,4
+matchedB_seed2,Seborrheic Dermatitis,Seborrheic Dermatitis,0.7696202531645568,304
+matchedB_seed2,Seborrheic Dermatitis,Tinea Corporis,0.09620253164556962,38
+matchedB_seed2,Tinea Corporis,Atopic Dermatitis,0.02327272727272727,32
+matchedB_seed2,Tinea Corporis,Contact Dermatitis,0.05236363636363637,72
+matchedB_seed2,Tinea Corporis,Eczema,0.07418181818181818,102
+matchedB_seed2,Tinea Corporis,Scabies,0.027636363636363636,38
+matchedB_seed2,Tinea Corporis,Seborrheic Dermatitis,0.026909090909090903,37
+matchedB_seed2,Tinea Corporis,Tinea Corporis,0.7956363636363637,1094

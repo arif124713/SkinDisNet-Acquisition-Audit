@@ -1,0 +1,391 @@
+record_type,condition,true_class,predicted_class,precision_mean,recall_mean,f1_mean,support_images_per_repeat,mean_row_normalized,pooled_count_5_repeats
+classwise,matchedA,Atopic Dermatitis,,0.05933356633037519,0.06857142857142857,0.06173763653639416,70,,
+confusion,matchedA,Atopic Dermatitis,Atopic Dermatitis,,,,70,0.06857142857142857,24
+confusion,matchedA,Atopic Dermatitis,Contact Dermatitis,,,,70,0.27142857142857146,95
+confusion,matchedA,Atopic Dermatitis,Eczema,,,,70,0.13428571428571429,47
+confusion,matchedA,Atopic Dermatitis,Scabies,,,,70,0.2,70
+confusion,matchedA,Atopic Dermatitis,Seborrheic Dermatitis,,,,70,0.11142857142857143,39
+confusion,matchedA,Atopic Dermatitis,Tinea Corporis,,,,70,0.21428571428571427,75
+classwise,matchedA,Contact Dermatitis,,0.4074107764037948,0.3802935010482181,0.39308523999828227,477,,
+confusion,matchedA,Contact Dermatitis,Atopic Dermatitis,,,,477,0.05744234800838575,137
+confusion,matchedA,Contact Dermatitis,Contact Dermatitis,,,,477,0.3802935010482181,907
+confusion,matchedA,Contact Dermatitis,Eczema,,,,477,0.3111111111111111,742
+confusion,matchedA,Contact Dermatitis,Scabies,,,,477,0.10775681341719076,257
+confusion,matchedA,Contact Dermatitis,Seborrheic Dermatitis,,,,477,0.022222222222222223,53
+confusion,matchedA,Contact Dermatitis,Tinea Corporis,,,,477,0.12117400419287214,289
+classwise,matchedA,Eczema,,0.4375954365524586,0.42703862660944203,0.4295868379594049,466,,
+confusion,matchedA,Eczema,Atopic Dermatitis,,,,466,0.02832618025751073,66
+confusion,matchedA,Eczema,Contact Dermatitis,,,,466,0.30944206008583697,721
+confusion,matchedA,Eczema,Eczema,,,,466,0.42703862660944203,995
+confusion,matchedA,Eczema,Scabies,,,,466,0.07982832618025752,186
+confusion,matchedA,Eczema,Seborrheic Dermatitis,,,,466,0.03948497854077253,92
+confusion,matchedA,Eczema,Tinea Corporis,,,,466,0.11587982832618024,270
+classwise,matchedA,Scabies,,0.6522108635245096,0.6740524781341108,0.6615185235549712,343,,
+confusion,matchedA,Scabies,Atopic Dermatitis,,,,343,0.02857142857142857,49
+confusion,matchedA,Scabies,Contact Dermatitis,,,,343,0.12827988338192417,220
+confusion,matchedA,Scabies,Eczema,,,,343,0.0880466472303207,151
+confusion,matchedA,Scabies,Scabies,,,,343,0.6740524781341108,1156
+confusion,matchedA,Scabies,Seborrheic Dermatitis,,,,343,0.015160349854227406,26
+confusion,matchedA,Scabies,Tinea Corporis,,,,343,0.06588921282798833,113
+classwise,matchedA,Seborrheic Dermatitis,,0.19672867952437845,0.2,0.1966013108782087,79,,
+confusion,matchedA,Seborrheic Dermatitis,Atopic Dermatitis,,,,79,0.10632911392405064,42
+confusion,matchedA,Seborrheic Dermatitis,Contact Dermatitis,,,,79,0.1670886075949367,66
+confusion,matchedA,Seborrheic Dermatitis,Eczema,,,,79,0.13670886075949368,54
+confusion,matchedA,Seborrheic Dermatitis,Scabies,,,,79,0.032911392405063286,13
+confusion,matchedA,Seborrheic Dermatitis,Seborrheic Dermatitis,,,,79,0.2,79
+confusion,matchedA,Seborrheic Dermatitis,Tinea Corporis,,,,79,0.3569620253164557,141
+classwise,matchedA,Tinea Corporis,,0.38987343495695326,0.40654545454545454,0.3923781610507698,275,,
+confusion,matchedA,Tinea Corporis,Atopic Dermatitis,,,,275,0.08218181818181818,113
+confusion,matchedA,Tinea Corporis,Contact Dermatitis,,,,275,0.16145454545454543,222
+confusion,matchedA,Tinea Corporis,Eczema,,,,275,0.20145454545454547,277
+confusion,matchedA,Tinea Corporis,Scabies,,,,275,0.072,99
+confusion,matchedA,Tinea Corporis,Seborrheic Dermatitis,,,,275,0.07636363636363637,105
+confusion,matchedA,Tinea Corporis,Tinea Corporis,,,,275,0.40654545454545454,559
+classwise,matchedB,Atopic Dermatitis,,0.6603767332614503,0.5457142857142857,0.5957570010521842,70,,
+confusion,matchedB,Atopic Dermatitis,Atopic Dermatitis,,,,70,0.5457142857142857,191
+confusion,matchedB,Atopic Dermatitis,Contact Dermatitis,,,,70,0.11142857142857143,39
+confusion,matchedB,Atopic Dermatitis,Eczema,,,,70,0.06285714285714286,22
+confusion,matchedB,Atopic Dermatitis,Scabies,,,,70,0.11428571428571428,40
+confusion,matchedB,Atopic Dermatitis,Seborrheic Dermatitis,,,,70,0.06285714285714286,22
+confusion,matchedB,Atopic Dermatitis,Tinea Corporis,,,,70,0.10285714285714287,36
+classwise,matchedB,Contact Dermatitis,,0.7865762881246849,0.7555555555555555,0.7706026393686395,477,,
+confusion,matchedB,Contact Dermatitis,Atopic Dermatitis,,,,477,0.013836477987421386,33
+confusion,matchedB,Contact Dermatitis,Contact Dermatitis,,,,477,0.7555555555555555,1802
+confusion,matchedB,Contact Dermatitis,Eczema,,,,477,0.11194968553459121,267
+confusion,matchedB,Contact Dermatitis,Scabies,,,,477,0.06079664570230607,145
+confusion,matchedB,Contact Dermatitis,Seborrheic Dermatitis,,,,477,0.012997903563941302,31
+confusion,matchedB,Contact Dermatitis,Tinea Corporis,,,,477,0.044863731656184486,107
+classwise,matchedB,Eczema,,0.7988102484382449,0.7871244635193133,0.7926499314246146,466,,
+confusion,matchedB,Eczema,Atopic Dermatitis,,,,466,0.009012875536480686,21
+confusion,matchedB,Eczema,Contact Dermatitis,,,,466,0.11158798283261802,260
+confusion,matchedB,Eczema,Eczema,,,,466,0.7871244635193133,1834
+confusion,matchedB,Eczema,Scabies,,,,466,0.03819742489270387,89
+confusion,matchedB,Eczema,Seborrheic Dermatitis,,,,466,0.012446351931330472,29
+confusion,matchedB,Eczema,Tinea Corporis,,,,466,0.041630901287553645,97
+classwise,matchedB,Scabies,,0.8176167649732129,0.8717201166180757,0.8434897217328763,343,,
+confusion,matchedB,Scabies,Atopic Dermatitis,,,,343,0.00816326530612245,14
+confusion,matchedB,Scabies,Contact Dermatitis,,,,343,0.04606413994169096,79
+confusion,matchedB,Scabies,Eczema,,,,343,0.0402332361516035,69
+confusion,matchedB,Scabies,Scabies,,,,343,0.8717201166180757,1495
+confusion,matchedB,Scabies,Seborrheic Dermatitis,,,,343,0.0023323615160349854,4
+confusion,matchedB,Scabies,Tinea Corporis,,,,343,0.0314868804664723,54
+classwise,matchedB,Seborrheic Dermatitis,,0.7295987692983286,0.7949367088607595,0.7599411370499711,79,,
+confusion,matchedB,Seborrheic Dermatitis,Atopic Dermatitis,,,,79,0.020253164556962026,8
+confusion,matchedB,Seborrheic Dermatitis,Contact Dermatitis,,,,79,0.06075949367088608,24
+confusion,matchedB,Seborrheic Dermatitis,Eczema,,,,79,0.03037974683544304,12
+confusion,matchedB,Seborrheic Dermatitis,Scabies,,,,79,0.010126582278481013,4
+confusion,matchedB,Seborrheic Dermatitis,Seborrheic Dermatitis,,,,79,0.7949367088607595,314
+confusion,matchedB,Seborrheic Dermatitis,Tinea Corporis,,,,79,0.08354430379746834,33
+classwise,matchedB,Tinea Corporis,,0.7684521437277881,0.7832727272727272,0.774999562911361,275,,
+confusion,matchedB,Tinea Corporis,Atopic Dermatitis,,,,275,0.01890909090909091,26
+confusion,matchedB,Tinea Corporis,Contact Dermatitis,,,,275,0.064,88
+confusion,matchedB,Tinea Corporis,Eczema,,,,275,0.06909090909090909,95
+confusion,matchedB,Tinea Corporis,Scabies,,,,275,0.04145454545454545,57
+confusion,matchedB,Tinea Corporis,Seborrheic Dermatitis,,,,275,0.02327272727272727,32
+confusion,matchedB,Tinea Corporis,Tinea Corporis,,,,275,0.7832727272727272,1077
+classwise,matchedB_seed2,Atopic Dermatitis,,0.6394441072151206,0.54,0.5832828765931555,70,,
+confusion,matchedB_seed2,Atopic Dermatitis,Atopic Dermatitis,,,,70,0.54,189
+confusion,matchedB_seed2,Atopic Dermatitis,Contact Dermatitis,,,,70,0.11142857142857143,39
+confusion,matchedB_seed2,Atopic Dermatitis,Eczema,,,,70,0.0742857142857143,26
+confusion,matchedB_seed2,Atopic Dermatitis,Scabies,,,,70,0.1,35
+confusion,matchedB_seed2,Atopic Dermatitis,Seborrheic Dermatitis,,,,70,0.06857142857142857,24
+confusion,matchedB_seed2,Atopic Dermatitis,Tinea Corporis,,,,70,0.10571428571428572,37
+classwise,matchedB_seed2,Contact Dermatitis,,0.7995338476480154,0.7719077568134172,0.7852720656085279,477,,
+confusion,matchedB_seed2,Contact Dermatitis,Atopic Dermatitis,,,,477,0.011320754716981133,27
+confusion,matchedB_seed2,Contact Dermatitis,Contact Dermatitis,,,,477,0.7719077568134172,1841
+confusion,matchedB_seed2,Contact Dermatitis,Eczema,,,,477,0.09769392033542976,233
+confusion,matchedB_seed2,Contact Dermatitis,Scabies,,,,477,0.061215932914046124,146
+confusion,matchedB_seed2,Contact Dermatitis,Seborrheic Dermatitis,,,,477,0.009643605870020965,23
+confusion,matchedB_seed2,Contact Dermatitis,Tinea Corporis,,,,477,0.04821802935010482,115
+classwise,matchedB_seed2,Eczema,,0.8067938065962948,0.7939914163090129,0.7999648419733043,466,,
+confusion,matchedB_seed2,Eczema,Atopic Dermatitis,,,,466,0.013733905579399141,32
+confusion,matchedB_seed2,Eczema,Contact Dermatitis,,,,466,0.10643776824034334,248
+confusion,matchedB_seed2,Eczema,Eczema,,,,466,0.7939914163090129,1850
+confusion,matchedB_seed2,Eczema,Scabies,,,,466,0.03648068669527897,85
+confusion,matchedB_seed2,Eczema,Seborrheic Dermatitis,,,,466,0.00944206008583691,22
+confusion,matchedB_seed2,Eczema,Tinea Corporis,,,,466,0.039914163090128754,93
+classwise,matchedB_seed2,Scabies,,0.8287674037472147,0.8641399416909621,0.8457621027243528,343,,
+confusion,matchedB_seed2,Scabies,Atopic Dermatitis,,,,343,0.0058309037900874635,10
+confusion,matchedB_seed2,Scabies,Contact Dermatitis,,,,343,0.04839650145772595,83
+confusion,matchedB_seed2,Scabies,Eczema,,,,343,0.03790087463556851,65
+confusion,matchedB_seed2,Scabies,Scabies,,,,343,0.8641399416909621,1482
+confusion,matchedB_seed2,Scabies,Seborrheic Dermatitis,,,,343,0.0058309037900874635,10
+confusion,matchedB_seed2,Scabies,Tinea Corporis,,,,343,0.03790087463556851,65
+classwise,matchedB_seed2,Seborrheic Dermatitis,,0.7270021912773027,0.7696202531645568,0.7466060336580569,79,,
+confusion,matchedB_seed2,Seborrheic Dermatitis,Atopic Dermatitis,,,,79,0.020253164556962026,8
+confusion,matchedB_seed2,Seborrheic Dermatitis,Contact Dermatitis,,,,79,0.05316455696202532,21
+confusion,matchedB_seed2,Seborrheic Dermatitis,Eczema,,,,79,0.05063291139240507,20
+confusion,matchedB_seed2,Seborrheic Dermatitis,Scabies,,,,79,0.010126582278481013,4
+confusion,matchedB_seed2,Seborrheic Dermatitis,Seborrheic Dermatitis,,,,79,0.7696202531645568,304
+confusion,matchedB_seed2,Seborrheic Dermatitis,Tinea Corporis,,,,79,0.09620253164556962,38
+classwise,matchedB_seed2,Tinea Corporis,,0.7596557452997981,0.7956363636363637,0.7764963872030055,275,,
+confusion,matchedB_seed2,Tinea Corporis,Atopic Dermatitis,,,,275,0.02327272727272727,32
+confusion,matchedB_seed2,Tinea Corporis,Contact Dermatitis,,,,275,0.05236363636363637,72
+confusion,matchedB_seed2,Tinea Corporis,Eczema,,,,275,0.07418181818181818,102
+confusion,matchedB_seed2,Tinea Corporis,Scabies,,,,275,0.027636363636363636,38
+confusion,matchedB_seed2,Tinea Corporis,Seborrheic Dermatitis,,,,275,0.026909090909090903,37
+confusion,matchedB_seed2,Tinea Corporis,Tinea Corporis,,,,275,0.7956363636363637,1094
+classwise,effnet_E2A,Atopic Dermatitis,,0.09224187577128753,0.1,0.09566722746446248,70,,
+confusion,effnet_E2A,Atopic Dermatitis,Atopic Dermatitis,,,,70,0.1,35
+confusion,effnet_E2A,Atopic Dermatitis,Contact Dermatitis,,,,70,0.2657142857142857,93
+confusion,effnet_E2A,Atopic Dermatitis,Eczema,,,,70,0.09428571428571428,33
+confusion,effnet_E2A,Atopic Dermatitis,Scabies,,,,70,0.16857142857142857,59
+confusion,effnet_E2A,Atopic Dermatitis,Seborrheic Dermatitis,,,,70,0.10285714285714284,36
+confusion,effnet_E2A,Atopic Dermatitis,Tinea Corporis,,,,70,0.26857142857142857,94
+classwise,effnet_E2A,Contact Dermatitis,,0.4171969704397558,0.3886792452830189,0.4022528694390698,477,,
+confusion,effnet_E2A,Contact Dermatitis,Atopic Dermatitis,,,,477,0.05073375262054507,121
+confusion,effnet_E2A,Contact Dermatitis,Contact Dermatitis,,,,477,0.3886792452830189,927
+confusion,effnet_E2A,Contact Dermatitis,Eczema,,,,477,0.29392033542976936,701
+confusion,effnet_E2A,Contact Dermatitis,Scabies,,,,477,0.10943396226415095,261
+confusion,effnet_E2A,Contact Dermatitis,Seborrheic Dermatitis,,,,477,0.03396226415094339,81
+confusion,effnet_E2A,Contact Dermatitis,Tinea Corporis,,,,477,0.12327044025157233,294
+classwise,effnet_E2A,Eczema,,0.463065809807189,0.4163090128755365,0.43797502492737567,466,,
+confusion,effnet_E2A,Eczema,Atopic Dermatitis,,,,466,0.021030042918454932,49
+confusion,effnet_E2A,Eczema,Contact Dermatitis,,,,466,0.32703862660944205,762
+confusion,effnet_E2A,Eczema,Eczema,,,,466,0.4163090128755365,970
+confusion,effnet_E2A,Eczema,Scabies,,,,466,0.08025751072961373,187
+confusion,effnet_E2A,Eczema,Seborrheic Dermatitis,,,,466,0.0351931330472103,82
+confusion,effnet_E2A,Eczema,Tinea Corporis,,,,466,0.1201716738197425,280
+classwise,effnet_E2A,Scabies,,0.6678621941908794,0.7067055393586006,0.6865426915339335,343,,
+confusion,effnet_E2A,Scabies,Atopic Dermatitis,,,,343,0.027405247813411075,47
+confusion,effnet_E2A,Scabies,Contact Dermatitis,,,,343,0.10379008746355685,178
+confusion,effnet_E2A,Scabies,Eczema,,,,343,0.07463556851311953,128
+confusion,effnet_E2A,Scabies,Scabies,,,,343,0.7067055393586006,1212
+confusion,effnet_E2A,Scabies,Seborrheic Dermatitis,,,,343,0.013411078717201163,23
+confusion,effnet_E2A,Scabies,Tinea Corporis,,,,343,0.07405247813411078,127
+classwise,effnet_E2A,Seborrheic Dermatitis,,0.2507328209230263,0.2987341772151899,0.26929323254065524,79,,
+confusion,effnet_E2A,Seborrheic Dermatitis,Atopic Dermatitis,,,,79,0.09367088607594935,37
+confusion,effnet_E2A,Seborrheic Dermatitis,Contact Dermatitis,,,,79,0.1240506329113924,49
+confusion,effnet_E2A,Seborrheic Dermatitis,Eczema,,,,79,0.09873417721518989,39
+confusion,effnet_E2A,Seborrheic Dermatitis,Scabies,,,,79,0.005063291139240506,2
+confusion,effnet_E2A,Seborrheic Dermatitis,Seborrheic Dermatitis,,,,79,0.2987341772151899,118
+confusion,effnet_E2A,Seborrheic Dermatitis,Tinea Corporis,,,,79,0.37974683544303794,150
+classwise,effnet_E2A,Tinea Corporis,,0.39138139852004045,0.44363636363636366,0.4148185163750705,275,,
+confusion,effnet_E2A,Tinea Corporis,Atopic Dermatitis,,,,275,0.07054545454545455,97
+confusion,effnet_E2A,Tinea Corporis,Contact Dermatitis,,,,275,0.1563636363636364,215
+confusion,effnet_E2A,Tinea Corporis,Eczema,,,,275,0.1578181818181818,217
+confusion,effnet_E2A,Tinea Corporis,Scabies,,,,275,0.06909090909090909,95
+confusion,effnet_E2A,Tinea Corporis,Seborrheic Dermatitis,,,,275,0.10254545454545454,141
+confusion,effnet_E2A,Tinea Corporis,Tinea Corporis,,,,275,0.44363636363636366,610
+classwise,effnet_E2B,Atopic Dermatitis,,0.6114267596702601,0.5457142857142857,0.573961196026967,70,,
+confusion,effnet_E2B,Atopic Dermatitis,Atopic Dermatitis,,,,70,0.5457142857142857,191
+confusion,effnet_E2B,Atopic Dermatitis,Contact Dermatitis,,,,70,0.07999999999999999,28
+confusion,effnet_E2B,Atopic Dermatitis,Eczema,,,,70,0.07142857142857142,25
+confusion,effnet_E2B,Atopic Dermatitis,Scabies,,,,70,0.12,42
+confusion,effnet_E2B,Atopic Dermatitis,Seborrheic Dermatitis,,,,70,0.045714285714285714,16
+confusion,effnet_E2B,Atopic Dermatitis,Tinea Corporis,,,,70,0.13714285714285715,48
+classwise,effnet_E2B,Contact Dermatitis,,0.7830182023883083,0.7513626834381552,0.766811440131532,477,,
+confusion,effnet_E2B,Contact Dermatitis,Atopic Dermatitis,,,,477,0.01970649895178197,47
+confusion,effnet_E2B,Contact Dermatitis,Contact Dermatitis,,,,477,0.7513626834381552,1792
+confusion,effnet_E2B,Contact Dermatitis,Eczema,,,,477,0.09937106918238994,237
+confusion,effnet_E2B,Contact Dermatitis,Scabies,,,,477,0.05576519916142558,133
+confusion,effnet_E2B,Contact Dermatitis,Seborrheic Dermatitis,,,,477,0.013417190775681343,32
+confusion,effnet_E2B,Contact Dermatitis,Tinea Corporis,,,,477,0.060377358490566045,144
+classwise,effnet_E2B,Eczema,,0.8227459825908398,0.7802575107296137,0.8008694987568148,466,,
+confusion,effnet_E2B,Eczema,Atopic Dermatitis,,,,466,0.012017167381974248,28
+confusion,effnet_E2B,Eczema,Contact Dermatitis,,,,466,0.12145922746781117,283
+confusion,effnet_E2B,Eczema,Eczema,,,,466,0.7802575107296137,1818
+confusion,effnet_E2B,Eczema,Scabies,,,,466,0.039484978540772535,92
+confusion,effnet_E2B,Eczema,Seborrheic Dermatitis,,,,466,0.011158798283261802,26
+confusion,effnet_E2B,Eczema,Tinea Corporis,,,,466,0.03562231759656652,83
+classwise,effnet_E2B,Scabies,,0.8344395185362409,0.8810495626822158,0.8570754315573369,343,,
+confusion,effnet_E2B,Scabies,Atopic Dermatitis,,,,343,0.009912536443148687,17
+confusion,effnet_E2B,Scabies,Contact Dermatitis,,,,343,0.0478134110787172,82
+confusion,effnet_E2B,Scabies,Eczema,,,,343,0.02565597667638484,44
+confusion,effnet_E2B,Scabies,Scabies,,,,343,0.8810495626822158,1511
+confusion,effnet_E2B,Scabies,Seborrheic Dermatitis,,,,343,0.0029154518950437317,5
+confusion,effnet_E2B,Scabies,Tinea Corporis,,,,343,0.03265306122448979,56
+classwise,effnet_E2B,Seborrheic Dermatitis,,0.729199431058293,0.8101265822784809,0.7670112636679502,79,,
+confusion,effnet_E2B,Seborrheic Dermatitis,Atopic Dermatitis,,,,79,0.02025316455696203,8
+confusion,effnet_E2B,Seborrheic Dermatitis,Contact Dermatitis,,,,79,0.055696202531645575,22
+confusion,effnet_E2B,Seborrheic Dermatitis,Eczema,,,,79,0.025316455696202535,10
+confusion,effnet_E2B,Seborrheic Dermatitis,Scabies,,,,79,0.0,0
+confusion,effnet_E2B,Seborrheic Dermatitis,Seborrheic Dermatitis,,,,79,0.8101265822784809,320
+confusion,effnet_E2B,Seborrheic Dermatitis,Tinea Corporis,,,,79,0.08860759493670886,35
+classwise,effnet_E2B,Tinea Corporis,,0.7532533347616417,0.8123636363636363,0.7816208545916884,275,,
+confusion,effnet_E2B,Tinea Corporis,Atopic Dermatitis,,,,275,0.01890909090909091,26
+confusion,effnet_E2B,Tinea Corporis,Contact Dermatitis,,,,275,0.05963636363636364,82
+confusion,effnet_E2B,Tinea Corporis,Eczema,,,,275,0.05527272727272727,76
+confusion,effnet_E2B,Tinea Corporis,Scabies,,,,275,0.024,33
+confusion,effnet_E2B,Tinea Corporis,Seborrheic Dermatitis,,,,275,0.029818181818181817,41
+confusion,effnet_E2B,Tinea Corporis,Tinea Corporis,,,,275,0.8123636363636363,1117
+classwise,device,SM-A505F,,0.9687132080526839,0.958572339069471,0.9635965553242494,1569,,
+confusion,device,SM-A505F,SM-A505F,,,,1569,0.958572339069471,7520
+confusion,device,SM-A505F,realme C25s,,,,1569,0.022434671765455706,176
+confusion,device,SM-A505F,iPhone 14 Pro Max,,,,1569,0.018992989165073294,149
+classwise,device,realme C25s,,0.5483579339033664,0.5247311827956989,0.532065297475669,93,,
+confusion,device,realme C25s,SM-A505F,,,,93,0.38279569892473114,178
+confusion,device,realme C25s,realme C25s,,,,93,0.5247311827956989,244
+confusion,device,realme C25s,iPhone 14 Pro Max,,,,93,0.09247311827956989,43
+classwise,device,iPhone 14 Pro Max,,0.4347131958524364,0.5999999999999999,0.5011133800697645,48,,
+confusion,device,iPhone 14 Pro Max,SM-A505F,,,,48,0.2708333333333333,65
+confusion,device,iPhone 14 Pro Max,realme C25s,,,,48,0.12916666666666668,31
+confusion,device,iPhone 14 Pro Max,iPhone 14 Pro Max,,,,48,0.5999999999999999,144
+classwise,frozen_E2A,Atopic Dermatitis,,0.059787793905440964,0.06857142857142857,0.0636350678390393,70,,
+confusion,frozen_E2A,Atopic Dermatitis,Atopic Dermatitis,,,,70,0.06857142857142857,24
+confusion,frozen_E2A,Atopic Dermatitis,Contact Dermatitis,,,,70,0.2799999999999999,98
+confusion,frozen_E2A,Atopic Dermatitis,Eczema,,,,70,0.10285714285714287,36
+confusion,frozen_E2A,Atopic Dermatitis,Scabies,,,,70,0.18285714285714288,64
+confusion,frozen_E2A,Atopic Dermatitis,Seborrheic Dermatitis,,,,70,0.12857142857142856,45
+confusion,frozen_E2A,Atopic Dermatitis,Tinea Corporis,,,,70,0.23714285714285716,83
+classwise,frozen_E2A,Contact Dermatitis,,0.4136376865531564,0.4113207547169811,0.4114238829319737,477,,
+confusion,frozen_E2A,Contact Dermatitis,Atopic Dermatitis,,,,477,0.05157232704402516,123
+confusion,frozen_E2A,Contact Dermatitis,Contact Dermatitis,,,,477,0.4113207547169811,981
+confusion,frozen_E2A,Contact Dermatitis,Eczema,,,,477,0.2771488469601677,661
+confusion,frozen_E2A,Contact Dermatitis,Scabies,,,,477,0.12243186582809225,292
+confusion,frozen_E2A,Contact Dermatitis,Seborrheic Dermatitis,,,,477,0.023060796645702306,55
+confusion,frozen_E2A,Contact Dermatitis,Tinea Corporis,,,,477,0.11446540880503145,273
+classwise,frozen_E2A,Eczema,,0.4598788785590299,0.42060085836909866,0.43847259965138524,466,,
+confusion,frozen_E2A,Eczema,Atopic Dermatitis,,,,466,0.01931330472103004,45
+confusion,frozen_E2A,Eczema,Contact Dermatitis,,,,466,0.33090128755364806,771
+confusion,frozen_E2A,Eczema,Eczema,,,,466,0.42060085836909866,980
+confusion,frozen_E2A,Eczema,Scabies,,,,466,0.09055793991416308,211
+confusion,frozen_E2A,Eczema,Seborrheic Dermatitis,,,,466,0.04463519313304721,104
+confusion,frozen_E2A,Eczema,Tinea Corporis,,,,466,0.09399141630901287,219
+classwise,frozen_E2A,Scabies,,0.6380889904838173,0.6816326530612244,0.6589115868472231,343,,
+confusion,frozen_E2A,Scabies,Atopic Dermatitis,,,,343,0.0402332361516035,69
+confusion,frozen_E2A,Scabies,Contact Dermatitis,,,,343,0.10495626822157433,180
+confusion,frozen_E2A,Scabies,Eczema,,,,343,0.09329446064139942,160
+confusion,frozen_E2A,Scabies,Scabies,,,,343,0.6816326530612244,1169
+confusion,frozen_E2A,Scabies,Seborrheic Dermatitis,,,,343,0.018075801749271137,31
+confusion,frozen_E2A,Scabies,Tinea Corporis,,,,343,0.061807580174927115,106
+classwise,frozen_E2A,Seborrheic Dermatitis,,0.20708716885702305,0.21772151898734177,0.21168082031967123,79,,
+confusion,frozen_E2A,Seborrheic Dermatitis,Atopic Dermatitis,,,,79,0.0810126582278481,32
+confusion,frozen_E2A,Seborrheic Dermatitis,Contact Dermatitis,,,,79,0.16962025316455692,67
+confusion,frozen_E2A,Seborrheic Dermatitis,Eczema,,,,79,0.10886075949367088,43
+confusion,frozen_E2A,Seborrheic Dermatitis,Scabies,,,,79,0.012658227848101267,5
+confusion,frozen_E2A,Seborrheic Dermatitis,Seborrheic Dermatitis,,,,79,0.21772151898734177,86
+confusion,frozen_E2A,Seborrheic Dermatitis,Tinea Corporis,,,,79,0.410126582278481,162
+classwise,frozen_E2A,Tinea Corporis,,0.3989436563222096,0.40654545454545454,0.4023870587638534,275,,
+confusion,frozen_E2A,Tinea Corporis,Atopic Dermatitis,,,,275,0.08072727272727272,111
+confusion,frozen_E2A,Tinea Corporis,Contact Dermatitis,,,,275,0.19490909090909092,268
+confusion,frozen_E2A,Tinea Corporis,Eczema,,,,275,0.17963636363636365,247
+confusion,frozen_E2A,Tinea Corporis,Scabies,,,,275,0.0669090909090909,92
+confusion,frozen_E2A,Tinea Corporis,Seborrheic Dermatitis,,,,275,0.07127272727272727,98
+confusion,frozen_E2A,Tinea Corporis,Tinea Corporis,,,,275,0.40654545454545454,559
+classwise,frozen_E2B,Atopic Dermatitis,,0.6815913096083537,0.5371428571428571,0.5994718195868751,70,,
+confusion,frozen_E2B,Atopic Dermatitis,Atopic Dermatitis,,,,70,0.5371428571428571,188
+confusion,frozen_E2B,Atopic Dermatitis,Contact Dermatitis,,,,70,0.09428571428571428,33
+confusion,frozen_E2B,Atopic Dermatitis,Eczema,,,,70,0.06285714285714286,22
+confusion,frozen_E2B,Atopic Dermatitis,Scabies,,,,70,0.13428571428571426,47
+confusion,frozen_E2B,Atopic Dermatitis,Seborrheic Dermatitis,,,,70,0.06857142857142857,24
+confusion,frozen_E2B,Atopic Dermatitis,Tinea Corporis,,,,70,0.10285714285714287,36
+classwise,frozen_E2B,Contact Dermatitis,,0.7784763549275817,0.7626834381551364,0.770044232632546,477,,
+confusion,frozen_E2B,Contact Dermatitis,Atopic Dermatitis,,,,477,0.01090146750524109,26
+confusion,frozen_E2B,Contact Dermatitis,Contact Dermatitis,,,,477,0.7626834381551364,1819
+confusion,frozen_E2B,Contact Dermatitis,Eczema,,,,477,0.11320754716981132,270
+confusion,frozen_E2B,Contact Dermatitis,Scabies,,,,477,0.05744234800838575,137
+confusion,frozen_E2B,Contact Dermatitis,Seborrheic Dermatitis,,,,477,0.012578616352201259,30
+confusion,frozen_E2B,Contact Dermatitis,Tinea Corporis,,,,477,0.043186582809224314,103
+classwise,frozen_E2B,Eczema,,0.7900819306545882,0.7824034334763948,0.7855994740890425,466,,
+confusion,frozen_E2B,Eczema,Atopic Dermatitis,,,,466,0.006008583690987125,14
+confusion,frozen_E2B,Eczema,Contact Dermatitis,,,,466,0.1201716738197425,280
+confusion,frozen_E2B,Eczema,Eczema,,,,466,0.7824034334763948,1823
+confusion,frozen_E2B,Eczema,Scabies,,,,466,0.042060085836909865,98
+confusion,frozen_E2B,Eczema,Seborrheic Dermatitis,,,,466,0.009871244635193132,23
+confusion,frozen_E2B,Eczema,Tinea Corporis,,,,466,0.03948497854077253,92
+classwise,frozen_E2B,Scabies,,0.8173154803466417,0.8536443148688047,0.8347158448653221,343,,
+confusion,frozen_E2B,Scabies,Atopic Dermatitis,,,,343,0.00991253644314869,17
+confusion,frozen_E2B,Scabies,Contact Dermatitis,,,,343,0.05481049562682215,94
+confusion,frozen_E2B,Scabies,Eczema,,,,343,0.036151603498542274,62
+confusion,frozen_E2B,Scabies,Scabies,,,,343,0.8536443148688047,1464
+confusion,frozen_E2B,Scabies,Seborrheic Dermatitis,,,,343,0.004664723032069971,8
+confusion,frozen_E2B,Scabies,Tinea Corporis,,,,343,0.04081632653061225,70
+classwise,frozen_E2B,Seborrheic Dermatitis,,0.7247010270417957,0.7620253164556963,0.7419561163195676,79,,
+confusion,frozen_E2B,Seborrheic Dermatitis,Atopic Dermatitis,,,,79,0.002531645569620253,1
+confusion,frozen_E2B,Seborrheic Dermatitis,Contact Dermatitis,,,,79,0.043037974683544304,17
+confusion,frozen_E2B,Seborrheic Dermatitis,Eczema,,,,79,0.07341772151898734,29
+confusion,frozen_E2B,Seborrheic Dermatitis,Scabies,,,,79,0.00759493670886076,3
+confusion,frozen_E2B,Seborrheic Dermatitis,Seborrheic Dermatitis,,,,79,0.7620253164556963,301
+confusion,frozen_E2B,Seborrheic Dermatitis,Tinea Corporis,,,,79,0.11139240506329114,44
+classwise,frozen_E2B,Tinea Corporis,,0.7559419110945813,0.7774545454545454,0.7662743635940056,275,,
+confusion,frozen_E2B,Tinea Corporis,Atopic Dermatitis,,,,275,0.02327272727272727,32
+confusion,frozen_E2B,Tinea Corporis,Contact Dermatitis,,,,275,0.06909090909090909,95
+confusion,frozen_E2B,Tinea Corporis,Eczema,,,,275,0.07636363636363636,105
+confusion,frozen_E2B,Tinea Corporis,Scabies,,,,275,0.03127272727272727,43
+confusion,frozen_E2B,Tinea Corporis,Seborrheic Dermatitis,,,,275,0.022545454545454542,31
+confusion,frozen_E2B,Tinea Corporis,Tinea Corporis,,,,275,0.7774545454545454,1069
+classwise,samsung_E2A,Atopic Dermatitis,,0.060011679142113916,0.06567164179104476,0.062461870747411295,67,,
+confusion,samsung_E2A,Atopic Dermatitis,Atopic Dermatitis,,,,67,0.06567164179104476,22
+confusion,samsung_E2A,Atopic Dermatitis,Contact Dermatitis,,,,67,0.2716417910447761,91
+confusion,samsung_E2A,Atopic Dermatitis,Eczema,,,,67,0.09552238805970151,32
+confusion,samsung_E2A,Atopic Dermatitis,Scabies,,,,67,0.1880597014925373,63
+confusion,samsung_E2A,Atopic Dermatitis,Seborrheic Dermatitis,,,,67,0.13432835820895522,45
+confusion,samsung_E2A,Atopic Dermatitis,Tinea Corporis,,,,67,0.24477611940298508,82
+classwise,samsung_E2A,Contact Dermatitis,,0.4350994897545867,0.41865509761388287,0.42549406046746485,461,,
+confusion,samsung_E2A,Contact Dermatitis,Atopic Dermatitis,,,,461,0.04598698481561823,106
+confusion,samsung_E2A,Contact Dermatitis,Contact Dermatitis,,,,461,0.41865509761388287,965
+confusion,samsung_E2A,Contact Dermatitis,Eczema,,,,461,0.27852494577006504,642
+confusion,samsung_E2A,Contact Dermatitis,Scabies,,,,461,0.12017353579175705,277
+confusion,samsung_E2A,Contact Dermatitis,Seborrheic Dermatitis,,,,461,0.02299349240780911,53
+confusion,samsung_E2A,Contact Dermatitis,Tinea Corporis,,,,461,0.11366594360086768,262
+classwise,samsung_E2A,Eczema,,0.43612386785232404,0.40441176470588236,0.41865093043038304,408,,
+confusion,samsung_E2A,Eczema,Atopic Dermatitis,,,,408,0.020098039215686272,41
+confusion,samsung_E2A,Eczema,Contact Dermatitis,,,,408,0.34068627450980393,695
+confusion,samsung_E2A,Eczema,Eczema,,,,408,0.40441176470588236,825
+confusion,samsung_E2A,Eczema,Scabies,,,,408,0.09460784313725491,193
+confusion,samsung_E2A,Eczema,Seborrheic Dermatitis,,,,408,0.04852941176470588,99
+confusion,samsung_E2A,Eczema,Tinea Corporis,,,,408,0.09166666666666667,187
+classwise,samsung_E2A,Scabies,,0.6324669145267275,0.7023102310231023,0.6654194689192028,303,,
+confusion,samsung_E2A,Scabies,Atopic Dermatitis,,,,303,0.039603960396039604,60
+confusion,samsung_E2A,Scabies,Contact Dermatitis,,,,303,0.0976897689768977,148
+confusion,samsung_E2A,Scabies,Eczema,,,,303,0.08316831683168316,126
+confusion,samsung_E2A,Scabies,Scabies,,,,303,0.7023102310231023,1064
+confusion,samsung_E2A,Scabies,Seborrheic Dermatitis,,,,303,0.02046204620462046,31
+confusion,samsung_E2A,Scabies,Tinea Corporis,,,,303,0.05676567656765676,86
+classwise,samsung_E2A,Seborrheic Dermatitis,,0.21480835757005168,0.21772151898734177,0.21581981511024315,79,,
+confusion,samsung_E2A,Seborrheic Dermatitis,Atopic Dermatitis,,,,79,0.0810126582278481,32
+confusion,samsung_E2A,Seborrheic Dermatitis,Contact Dermatitis,,,,79,0.16962025316455692,67
+confusion,samsung_E2A,Seborrheic Dermatitis,Eczema,,,,79,0.10886075949367088,43
+confusion,samsung_E2A,Seborrheic Dermatitis,Scabies,,,,79,0.012658227848101267,5
+confusion,samsung_E2A,Seborrheic Dermatitis,Seborrheic Dermatitis,,,,79,0.21772151898734177,86
+confusion,samsung_E2A,Seborrheic Dermatitis,Tinea Corporis,,,,79,0.410126582278481,162
+classwise,samsung_E2A,Tinea Corporis,,0.3963404167471344,0.40717131474103585,0.4013645559578576,251,,
+confusion,samsung_E2A,Tinea Corporis,Atopic Dermatitis,,,,251,0.08685258964143426,109
+confusion,samsung_E2A,Tinea Corporis,Contact Dermatitis,,,,251,0.19681274900398404,247
+confusion,samsung_E2A,Tinea Corporis,Eczema,,,,251,0.17370517928286852,218
+confusion,samsung_E2A,Tinea Corporis,Scabies,,,,251,0.0645418326693227,81
+confusion,samsung_E2A,Tinea Corporis,Seborrheic Dermatitis,,,,251,0.07091633466135458,89
+confusion,samsung_E2A,Tinea Corporis,Tinea Corporis,,,,251,0.40717131474103585,511
+classwise,samsung_E2B,Atopic Dermatitis,,0.7000292230480909,0.5492537313432836,0.6145128585018493,67,,
+confusion,samsung_E2B,Atopic Dermatitis,Atopic Dermatitis,,,,67,0.5492537313432836,184
+confusion,samsung_E2B,Atopic Dermatitis,Contact Dermatitis,,,,67,0.08955223880597014,30
+confusion,samsung_E2B,Atopic Dermatitis,Eczema,,,,67,0.05373134328358209,18
+confusion,samsung_E2B,Atopic Dermatitis,Scabies,,,,67,0.1373134328358209,46
+confusion,samsung_E2B,Atopic Dermatitis,Seborrheic Dermatitis,,,,67,0.06865671641791045,23
+confusion,samsung_E2B,Atopic Dermatitis,Tinea Corporis,,,,67,0.10149253731343284,34
+classwise,samsung_E2B,Contact Dermatitis,,0.7961334582282311,0.7661605206073753,0.7803556492252739,461,,
+confusion,samsung_E2B,Contact Dermatitis,Atopic Dermatitis,,,,461,0.01084598698481562,25
+confusion,samsung_E2B,Contact Dermatitis,Contact Dermatitis,,,,461,0.7661605206073753,1766
+confusion,samsung_E2B,Contact Dermatitis,Eczema,,,,461,0.11149674620390455,257
+confusion,samsung_E2B,Contact Dermatitis,Scabies,,,,461,0.05683297180043384,131
+confusion,samsung_E2B,Contact Dermatitis,Seborrheic Dermatitis,,,,461,0.012581344902386115,29
+confusion,samsung_E2B,Contact Dermatitis,Tinea Corporis,,,,461,0.0420824295010846,97
+classwise,samsung_E2B,Eczema,,0.7862723205969544,0.7838235294117647,0.7842287890829768,408,,
+confusion,samsung_E2B,Eczema,Atopic Dermatitis,,,,408,0.005392156862745098,11
+confusion,samsung_E2B,Eczema,Contact Dermatitis,,,,408,0.12303921568627452,251
+confusion,samsung_E2B,Eczema,Eczema,,,,408,0.7838235294117647,1599
+confusion,samsung_E2B,Eczema,Scabies,,,,408,0.041666666666666664,85
+confusion,samsung_E2B,Eczema,Seborrheic Dermatitis,,,,408,0.010294117647058823,21
+confusion,samsung_E2B,Eczema,Tinea Corporis,,,,408,0.035784313725490194,73
+classwise,samsung_E2B,Scabies,,0.8113173100172955,0.8693069306930694,0.8389208801983301,303,,
+confusion,samsung_E2B,Scabies,Atopic Dermatitis,,,,303,0.007920792079207921,12
+confusion,samsung_E2B,Scabies,Contact Dermatitis,,,,303,0.05148514851485149,78
+confusion,samsung_E2B,Scabies,Eczema,,,,303,0.02838283828382838,43
+confusion,samsung_E2B,Scabies,Scabies,,,,303,0.8693069306930694,1317
+confusion,samsung_E2B,Scabies,Seborrheic Dermatitis,,,,303,0.005280528052805281,8
+confusion,samsung_E2B,Scabies,Tinea Corporis,,,,303,0.03762376237623762,57
+classwise,samsung_E2B,Seborrheic Dermatitis,,0.7331933250470524,0.7620253164556963,0.7464906114597097,79,,
+confusion,samsung_E2B,Seborrheic Dermatitis,Atopic Dermatitis,,,,79,0.002531645569620253,1
+confusion,samsung_E2B,Seborrheic Dermatitis,Contact Dermatitis,,,,79,0.043037974683544304,17
+confusion,samsung_E2B,Seborrheic Dermatitis,Eczema,,,,79,0.07341772151898734,29
+confusion,samsung_E2B,Seborrheic Dermatitis,Scabies,,,,79,0.00759493670886076,3
+confusion,samsung_E2B,Seborrheic Dermatitis,Seborrheic Dermatitis,,,,79,0.7620253164556963,301
+confusion,samsung_E2B,Seborrheic Dermatitis,Tinea Corporis,,,,79,0.11139240506329114,44
+classwise,samsung_E2B,Tinea Corporis,,0.7628213255663963,0.7824701195219124,0.7723352676659601,251,,
+confusion,samsung_E2B,Tinea Corporis,Atopic Dermatitis,,,,251,0.024701195219123506,31
+confusion,samsung_E2B,Tinea Corporis,Contact Dermatitis,,,,251,0.062151394422310755,78
+confusion,samsung_E2B,Tinea Corporis,Eczema,,,,251,0.07330677290836654,92
+confusion,samsung_E2B,Tinea Corporis,Scabies,,,,251,0.03346613545816733,42
+confusion,samsung_E2B,Tinea Corporis,Seborrheic Dermatitis,,,,251,0.02390438247011952,30
+confusion,samsung_E2B,Tinea Corporis,Tinea Corporis,,,,251,0.7824701195219124,982

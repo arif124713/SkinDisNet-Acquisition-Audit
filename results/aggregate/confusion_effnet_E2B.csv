@@ -1,0 +1,37 @@
+condition,true_class,predicted_class,mean_row_normalized,pooled_count_5_repeats
+effnet_E2B,Atopic Dermatitis,Atopic Dermatitis,0.5457142857142857,191
+effnet_E2B,Atopic Dermatitis,Contact Dermatitis,0.07999999999999999,28
+effnet_E2B,Atopic Dermatitis,Eczema,0.07142857142857142,25
+effnet_E2B,Atopic Dermatitis,Scabies,0.12,42
+effnet_E2B,Atopic Dermatitis,Seborrheic Dermatitis,0.045714285714285714,16
+effnet_E2B,Atopic Dermatitis,Tinea Corporis,0.13714285714285715,48
+effnet_E2B,Contact Dermatitis,Atopic Dermatitis,0.01970649895178197,47
+effnet_E2B,Contact Dermatitis,Contact Dermatitis,0.7513626834381552,1792
+effnet_E2B,Contact Dermatitis,Eczema,0.09937106918238994,237
+effnet_E2B,Contact Dermatitis,Scabies,0.05576519916142558,133
+effnet_E2B,Contact Dermatitis,Seborrheic Dermatitis,0.013417190775681343,32
+effnet_E2B,Contact Dermatitis,Tinea Corporis,0.060377358490566045,144
+effnet_E2B,Eczema,Atopic Dermatitis,0.012017167381974248,28
+effnet_E2B,Eczema,Contact Dermatitis,0.12145922746781117,283
+effnet_E2B,Eczema,Eczema,0.7802575107296137,1818
+effnet_E2B,Eczema,Scabies,0.039484978540772535,92
+effnet_E2B,Eczema,Seborrheic Dermatitis,0.011158798283261802,26
+effnet_E2B,Eczema,Tinea Corporis,0.03562231759656652,83
+effnet_E2B,Scabies,Atopic Dermatitis,0.009912536443148687,17
+effnet_E2B,Scabies,Contact Dermatitis,0.0478134110787172,82
+effnet_E2B,Scabies,Eczema,0.02565597667638484,44
+effnet_E2B,Scabies,Scabies,0.8810495626822158,1511
+effnet_E2B,Scabies,Seborrheic Dermatitis,0.0029154518950437317,5
+effnet_E2B,Scabies,Tinea Corporis,0.03265306122448979,56
+effnet_E2B,Seborrheic Dermatitis,Atopic Dermatitis,0.02025316455696203,8
+effnet_E2B,Seborrheic Dermatitis,Contact Dermatitis,0.055696202531645575,22
+effnet_E2B,Seborrheic Dermatitis,Eczema,0.025316455696202535,10
+effnet_E2B,Seborrheic Dermatitis,Scabies,0.0,0
+effnet_E2B,Seborrheic Dermatitis,Seborrheic Dermatitis,0.8101265822784809,320
+effnet_E2B,Seborrheic Dermatitis,Tinea Corporis,0.08860759493670886,35
+effnet_E2B,Tinea Corporis,Atopic Dermatitis,0.01890909090909091,26
+effnet_E2B,Tinea Corporis,Contact Dermatitis,0.05963636363636364,82
+effnet_E2B,Tinea Corporis,Eczema,0.05527272727272727,76
+effnet_E2B,Tinea Corporis,Scabies,0.024,33
+effnet_E2B,Tinea Corporis,Seborrheic Dermatitis,0.029818181818181817,41
+effnet_E2B,Tinea Corporis,Tinea Corporis,0.8123636363636363,1117
