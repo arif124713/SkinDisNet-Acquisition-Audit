@@ -1,3 +1,13 @@
+# SUPERSEDED — do not use
+
+> **This draft is superseded by the `LICENSE` file at the repository root
+> (MIT License, Copyright (c) 2027 the authors).** It is retained in staging
+> only for the record and is recommended for deletion from the public
+> repository. The text below is the original pre-decision draft and no longer
+> describes the repository's licensing status.
+
+---
+
 # Licence — DRAFT, NOT CHOSEN
 
 No licence has been formally established by the authors. Until they confirm,

@@ -1,13 +1,31 @@
-# PROVISIONAL — confirm authors/order/affiliations before public release.
-# Do not add a DOI that has not been issued.
 cff-version: 1.2.0
 message: "If you use this code, please cite the associated manuscript and the SkinDisNet dataset (Mendeley Data, DOI 10.17632/yj3md44hxg.2)."
 title: "Acquisition-Related Confounding in Clinical Dermatology Images: A Patient-Level Audit of SkinDisNet — Reproducibility Package"
 authors:
-  - family-names: "[AUTHOR SURNAME — TO CONFIRM]"
-    given-names: "[AUTHOR GIVEN NAMES — TO CONFIRM]"
-    affiliation: "[AFFILIATION — TO CONFIRM]"
-version: "0.1.0-staging"
+  - family-names: "Hussain"
+    given-names: "Arif"
+    affiliation: "Department of Mathematics, Shahjalal University of Science and Technology (SUST), Bangladesh"
+    orcid: "https://orcid.org/0009-0007-7707-3741"
+  - family-names: "Mashrafi"
+    given-names: "Ali Sadman"
+    affiliation: "Department of Computer Science and Engineering, Leading University, Bangladesh"
+    orcid: "https://orcid.org/0009-0003-5114-5859"
+  - family-names: "Forhad"
+    given-names: "Afjal Hussain"
+    affiliation: "Department of Computer Science and Engineering, Leading University, Bangladesh"
+    orcid: "https://orcid.org/0009-0008-9520-0692"
+  - family-names: "Debnath"
+    given-names: "Biplob"
+    affiliation: "Department of Computer Science and Engineering, Leading University, Bangladesh"
+    orcid: "https://orcid.org/0009-0000-9925-5246"
+  - family-names: "Islam"
+    given-names: "Towhidul"
+    affiliation: "Department of Computer Science and Engineering, Metropolitan University, Sylhet, Bangladesh"
+    orcid: "https://orcid.org/0009-0009-1290-4828"
+repository-code: "https://github.com/arif124713/SkinDisNet-Acquisition-Audit"
+version: "1.0.0"
+date-released: "2027-01-01"
+license: MIT
 keywords:
   - dermatology image classification
   - acquisition-related confounding
